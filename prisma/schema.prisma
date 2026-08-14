@@ -62,7 +62,7 @@ model Plugin {
   version     String
   enabled     Boolean  @default(false)
   description String?
-  config      String?  @db.Text // JSON string for plugin configuration
+  config      String?  // JSON string for plugin configuration
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }

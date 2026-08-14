@@ -8,7 +8,7 @@ const courseManagementPlugin: PluginDefinition = {
   version: '1.0.0',
   description: 'Extended course management tools, overriding/adding to lms-core',
   roles: [
-    { name: 'ContentCreator', description: 'Can create and edit all course content across the platform' }
+    { name: 'ContentCreator', description: 'Can create and edit all course content across the platform', permissions: ['course.create', 'course.edit', 'course.delete', 'lesson.manage'] }
   ],
   permissions: [
     { name: 'course.create', description: 'Create a new course' },

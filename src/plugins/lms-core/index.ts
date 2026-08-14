@@ -8,8 +8,8 @@ const lmsCorePlugin: PluginDefinition = {
   version: '1.0.0',
   description: 'Core functionality for the Learning Management System',
   roles: [
-    { name: 'Instructor', description: 'Can create and manage their own courses' },
-    { name: 'Student', description: 'Can enroll and view courses' }
+    { name: 'Instructor', description: 'Can create and manage their own courses', permissions: ['course.view'] },
+    { name: 'Student', description: 'Can enroll and view courses', permissions: ['course.view', 'course.enroll'] }
   ],
   permissions: [
     { name: 'course.view', description: 'View course contents' },

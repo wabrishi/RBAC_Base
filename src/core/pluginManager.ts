@@ -8,7 +8,7 @@ export interface PluginDefinition {
   name: string;
   version: string;
   description?: string;
-  roles?: { name: string; description?: string }[];
+  roles?: { name: string; description?: string, permissions?: string[] }[];
   permissions?: { name: string; description?: string }[];
   setupRoutes?: (router: Router) => void;
 }
@@ -110,15 +110,40 @@ export class PluginManager {
     // Sync Roles
     if (pluginDef.roles) {
       for (const r of pluginDef.roles) {
-        const existing = await prisma.role.findUnique({ where: { name: r.name } });
-        if (!existing) {
-          await prisma.role.create({
+        let role = await prisma.role.findUnique({ where: { name: r.name } });
+        if (!role) {
+          role = await prisma.role.create({
             data: {
               name: r.name,
               description: r.description,
               pluginId: pluginDef.id
             }
           });
+        }
+
+        // Link permissions to the role if specified
+        if (r.permissions) {
+          for (const permName of r.permissions) {
+            const permission = await prisma.permission.findUnique({ where: { name: permName } });
+            if (permission) {
+              const linkExists = await prisma.rolePermission.findUnique({
+                where: {
+                  roleId_permissionId: {
+                    roleId: role.id,
+                    permissionId: permission.id
+                  }
+                }
+              });
+              if (!linkExists) {
+                await prisma.rolePermission.create({
+                  data: {
+                    roleId: role.id,
+                    permissionId: permission.id
+                  }
+                });
+              }
+            }
+          }
         }
       }
     }
